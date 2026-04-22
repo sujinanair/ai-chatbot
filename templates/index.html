@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="chatbox">
+    <h2>AI Chatbot 🤖</h2>
+    <div id="chat"></div>
+
+    <input type="text" id="userInput" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+
+    fetch("/get", {
+        method: "POST",
+        body: new URLSearchParams({msg: input})
+    })
+    .then(res => res.json())
+    .then(data => {
+        let chat = document.getElementById("chat");
+
+        chat.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+        setTimeout(() => {
+            chat.innerHTML += "<p><b>Bot:</b> " + data + "</p>";
+            chat.scrollTop = chat.scrollHeight;
+        }, 500);
+    });
+}
+</script>
+
+</body>
+</html>
